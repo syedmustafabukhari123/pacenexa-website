@@ -3962,6 +3962,88 @@
     .cat h3{font-size:1.05rem}
     .cat small{font-size:.8rem}
   }
+
+  /* ============ MOBILE HERO — the desktop composition, scaled down ============ */
+  /* Phones get the SAME hero as the laptop: the photo runs full-bleed
+     behind everything, the player stands on the right of the frame, the
+     headline sits on the left over the photo, the red CTA and "See How
+     It Works" sit below it and the slider dots close the frame at the
+     bottom. Nothing is stacked and there is no panel below the photo.
+     Because a phone frame is portrait, object-fit:cover would normally
+     show only a slice of these wide photos and push the player out of
+     the right edge; so each slide's crop window is anchored on its
+     player (object-position per slide, measured from the photos: the
+     players occupy the right-hand ~30% of every frame), the hero runs
+     a touch shorter so more of the photo's width stays visible, and
+     the headline is set smaller with a narrower copy column so the
+     words end before the player begins. The photo itself stays at
+     full strength — the only wash is the same light left-hand
+     readability gradient the desktop uses (and the light-native
+     slides keep no wash at all, exactly as on desktop). Desktop is
+     untouched. */
+  @media (max-width:640px){
+    /* one fixed, deliberately shorter height for every slide: the flex
+       track otherwise stretches all slides to the tallest slide's
+       content, and every extra pixel of frame height narrows the
+       crop window and pushes the player left into the copy. At this
+       height ~56% of each photo's width stays visible, which is what
+       leaves a clear text zone on the left of every player */
+    .hs-slide{align-items:center;height:350px;min-height:350px}
+    .hs-bg{position:absolute;inset:0;width:auto;height:auto}
+    /* crop windows anchored on each player so the whole player —
+       head, ball/bat and trailing foot — stays inside the frame */
+    .hs-bg img{object-position:100% 50% !important;opacity:1}
+    .hs-slide--light .hs-bg img{object-position:100% 50% !important}
+    .hs-slide--bsk .hs-bg img{object-position:100% 50% !important}
+    .hs-slide--bsb .hs-bg img{object-position:100% 50% !important}
+    .hs-slide--sfb .hs-bg img{object-position:100% 50% !important}
+    /* the football photo is the widest of the set (2.33:1) and its
+       runner leans furthest right; a 92% window keeps his trailing
+       foot in frame while buying the headline its clear space */
+    .hs-slide--afb .hs-bg img{object-position:92% 50% !important}
+    /* the showroom captain stands a touch further left in his photo */
+    .hs-slide--mfg .hs-bg img{object-position:92% 50% !important}
+    /* readability gradient like desktop: light on the left behind the
+       copy only, fully gone by ~60% of the frame so the player stands
+       at full strength; no heavy white wash anywhere. This also
+       switches OFF the bottom-up white wash an earlier phone pass put
+       on the light slides — on desktop they carry no shade at all */
+    .hs-shade{background:linear-gradient(90deg,rgba(247,247,249,.93) 0%,rgba(247,247,249,.78) 28%,rgba(247,247,249,.3) 46%,rgba(247,247,249,0) 60%),linear-gradient(0deg,rgba(247,247,249,.3) 0%,transparent 22%)}
+    .hs-slide--light .hs-shade{background:none}
+    /* the football slide's copy crosses busier parts of its photo than
+       the other light slides, so it borrows the same light gradient */
+    .hs-slide--afb .hs-shade{background:linear-gradient(90deg,rgba(247,247,249,.94) 0%,rgba(247,247,249,.8) 30%,rgba(247,247,249,.32) 50%,rgba(247,247,249,0) 64%)}
+    /* the copy column itself runs full width (so the two actions can
+       sit side by side in one row, as on desktop); the headline and
+       sub-line carry their own width caps so the words end before
+       the player begins */
+    .hs-inner{max-width:none;padding:26px 0 52px}
+    .hs-eyebrow{font-size:.64rem;letter-spacing:.2em;gap:10px}
+    .hs-eyebrow::after{width:22px}
+    .hero-slider .hs-title{margin-top:12px;font-size:clamp(1.34rem,7.6vw,1.42rem)}
+    .hero-slider .hs-slide--mfg .hs-title{font-size:clamp(1.24rem,6.8vw,1.34rem)}
+    /* "AMERICAN FOOTBALL" is one long span: cap its width so it wraps
+       to AMERICAN / FOOTBALL / COLLECTION and clears the helmet */
+    .hero-slider .hs-slide--afb .hs-title{font-size:clamp(1.24rem,6.8vw,1.34rem);max-width:9.5rem}
+    .hs-slide--afb .hs-sub{max-width:13rem}
+    /* sub-line capped narrow: at its height in the frame the players'
+       hands/arms reach furthest left, so its lines end before them */
+    .hs-sub{margin-top:12px;font-size:1.02rem;line-height:1.32;max-width:10.2rem}
+    /* compact buttons in ONE row, same arrangement as desktop; the
+       football slide's CTA label is the longest in the set, so that
+       one slide alone may wrap its actions to two rows */
+    .hs-actions{margin-top:20px;gap:10px;flex-wrap:nowrap}
+    .hs-slide--afb .hs-actions{flex-wrap:wrap}
+    .hs-cta{font-size:.82rem;padding:9px 15px;min-height:2.75rem}
+    .hs-cta svg{width:15px;height:15px}
+    .hs-play{font-size:.82rem;min-height:2.75rem;gap:8px}
+    .hs-play .ring{width:36px;height:36px}
+    .hs-play svg{width:15px;height:15px}
+    /* brand accents at phone scale, same corners as desktop */
+    .hs-slide::before{width:190px;height:112px}
+    .hs-slide::after{width:210px;height:84px}
+    .hero-dots{bottom:18px}
+  }
 </style>
 <noscript><style>[data-view]{display:block !important}.hero-track{display:block !important;transform:none !important}.hero-arrow,.hero-dots{display:none !important}.hs-slide .hs-inner>*{opacity:1 !important}</style></noscript>
 <!-- ============================================================
@@ -4202,7 +4284,7 @@
           </div>
         </div>
       </article>
-      <article class="hs-slide">
+      <article class="hs-slide hs-slide--mfg">
         <div class="hs-bg"><img src="assets/hero-bg-3-showroom.webp" alt="A team captain in a black and crimson-red PaceNexa kit presenting a stack of folded team jerseys inside a bright sportswear showroom, with garment racks and fabric rolls softly blurred behind him in soft daylight" loading="lazy" style="object-position:84% 50%" /></div>
         <div class="hs-shade"></div>
         <div class="wrap hs-copy">
