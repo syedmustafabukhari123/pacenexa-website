@@ -7837,6 +7837,13 @@ var CATEGORIES = [
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-54W5J2GS";
     document.head.appendChild(s);
+    if(typeof gtag === "function"){
+      /* Also send data directly to the PaceNexa GA4 stream
+         (Measurement ID G-6JTCEHT47F, https://pacenexa.com). The call
+         is queued on the dataLayer and runs once the tag above loads,
+         so it only ever fires after consent has been granted. */
+      gtag("config", "G-6JTCEHT47F");
+    }
   }
   function save(choice){
     try{ localStorage.setItem(KEY, choice); }catch(e){}
