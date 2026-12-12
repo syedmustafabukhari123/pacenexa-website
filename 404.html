@@ -4044,22 +4044,53 @@
     .hs-slide::after{width:210px;height:84px}
     .hero-dots{bottom:18px}
   }
+  /* ---------- Cookie consent banner (shows once, until a choice is saved) ---------- */
+  .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -14px 34px rgba(20,20,30,.16);padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));transform:translateY(115%);transition:transform .45s var(--ease)}
+  .cookie-banner.show{transform:translateY(0)}
+  .cookie-in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:20px}
+  .cookie-txt{margin:0;flex:1;color:var(--muted);font-size:.92rem;line-height:1.5}
+  .cookie-txt strong{color:var(--text)}
+  .cookie-txt a{color:var(--red);font-weight:600;text-decoration:underline}
+  .cookie-btns{display:flex;gap:10px;flex:none}
+  .cookie-btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.85rem;padding:11px 24px;min-height:2.75rem;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .cookie-accept{background:var(--red);color:#fff}
+  .cookie-accept:hover{background:var(--red-dark)}
+  .cookie-decline{background:transparent;color:var(--text);border-color:var(--line)}
+  .cookie-decline:hover{border-color:var(--text)}
+  .cookie-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  @media (max-width:640px){
+    .cookie-in{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}
+    .cookie-btns{display:grid;grid-template-columns:1fr 1fr}
+    .cookie-btn{width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .cookie-banner{transition:none}
+  }
+  /* while the banner is up, the chat button stack floats above it
+     instead of being covered by it (height set by the consent script) */
+  body.cookie-open .contact-fab{transform:translateY(calc(-1 * var(--cookie-banner-h, 0px)));transition:transform .45s var(--ease)}
 </style>
 <noscript><style>[data-view]{display:block !important}.hero-track{display:block !important;transform:none !important}.hero-arrow,.hero-dots{display:none !important}.hs-slide .hs-inner>*{opacity:1 !important}</style></noscript>
 <!-- ============================================================
-     GOOGLE ANALYTICS (GA4) — NOT INSTALLED YET
-     Analytics is intentionally NOT active on this site: there is no
-     tracking code and no analytics cookie until the owner adds a
-     Measurement ID. To enable GA4 later:
-       1. Create a GA4 property at https://analytics.google.com
-       2. Copy its Measurement ID (looks like G-XXXXXXXXXX)
-       3. Paste the standard GA4 gtag loader tag (from the GA4
-          "Install manually" instructions) immediately before the
-          closing head tag, with the ID in both the loader URL and
-          the gtag config call, replacing G-XXXXXXXXXX everywhere.
-       4. Also add a cookie notice at that point, because GA4 sets
-          analytics cookies.
+     GOOGLE TAG — GTM-54W5J2GS (installed, consent-gated)
+     The dataLayer bootstrap below is the snippet exactly as Google
+     provided it. Consent Mode defaults all storage to "denied", and
+     the gtm.js loader itself is NOT loaded here: the cookie-consent
+     script at the end of the body injects it only after the visitor
+     accepts cookies (or on later visits, when a saved "accepted"
+     choice is found in localStorage).
      ============================================================ -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 
@@ -5248,8 +5279,8 @@
       </ul>
       <h3>We never sell your data</h3>
       <p>We do not sell, rent or trade your personal information to anyone. We share it only where an order needs it — for example with the shipping carrier delivering your goods — or where the law requires it.</p>
-      <h3>Cookies and tracking</h3>
-      <p>This website does not use analytics, advertising or tracking cookies, and no analytics tool is installed on it. The site itself sets no cookies and stores nothing in your browser. If analytics is ever added in the future, this policy will be updated and a cookie notice will be shown. Pages and services we link to — WhatsApp, Facebook, Instagram and Messenger — run under their own privacy policies.</p>
+      <h3>Cookies and analytics</h3>
+      <p>With your consent, this website uses Google Analytics to understand how visitors use the site — for example which pages and product categories are viewed, and roughly where visits come from — so we can improve it. Google Analytics sets its own cookies (such as _ga) for this measurement, and it only starts if you press "Accept" on the cookie banner; if you decline, no analytics cookies are set and nothing is measured. We also save your banner choice in your browser's local storage so we do not ask you again on every visit — that saved choice is the only thing the site itself keeps in your browser, and you can clear it at any time through your browser settings. We do not use advertising cookies. Pages and services we link to — WhatsApp, Facebook, Instagram and Messenger — run under their own privacy policies.</p>
       <h3>Your artwork</h3>
       <p>Logos and designs you send us are used only to prepare your mockup and produce your order. We do not use your artwork for other customers or products.</p>
       <h3>Your choices</h3>
@@ -7768,6 +7799,83 @@ var CATEGORIES = [
     mo.observe(hero, {attributes:true, attributeFilter:["class"]});
   }
   updatePace();
+})();
+</script>
+
+<!-- ============ COOKIE CONSENT BANNER ============ -->
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie consent" hidden>
+  <div class="cookie-in">
+    <p class="cookie-txt"><strong>We value your privacy.</strong> We use cookies for Google Analytics to see which products and pages visitors look at, so we can improve the site. Analytics only runs if you accept. Read our <a href="#privacy">Privacy Policy</a>.</p>
+    <div class="cookie-btns">
+      <button type="button" class="cookie-btn cookie-decline" id="cookieDecline">Decline</button>
+      <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Accept</button>
+    </div>
+  </div>
+</div>
+<script>
+/* Cookie consent + Google tag loader.
+   Consent Mode defaults to "denied" (set in the head), so nothing is
+   measured until the visitor accepts. The gtm.js loader for
+   GTM-54W5J2GS is injected only after an "accepted" choice — either
+   just made, or remembered in localStorage from an earlier visit.
+   A "declined" choice is remembered too, and the banner stays away. */
+(function(){
+  var KEY = "pacenexa_cookie_consent";
+  var banner = document.getElementById("cookieBanner");
+  var loaded = false;
+  function loadGoogleTag(){
+    if(loaded) return;
+    loaded = true;
+    if(typeof gtag === "function"){
+      /* Only analytics is granted — exactly what the banner and the
+         Privacy Policy promise. All ad_* categories stay denied. */
+      gtag("consent", "update", {
+        "analytics_storage": "granted"
+      });
+    }
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtm.js?id=GTM-54W5J2GS";
+    document.head.appendChild(s);
+  }
+  function save(choice){
+    try{ localStorage.setItem(KEY, choice); }catch(e){}
+  }
+  function place(){
+    if(!banner) return;
+    document.documentElement.style.setProperty("--cookie-banner-h", (banner.offsetHeight || 0) + "px");
+  }
+  function hide(){
+    if(!banner) return;
+    banner.classList.remove("show");
+    document.body.classList.remove("cookie-open");
+    window.removeEventListener("resize", place);
+    window.setTimeout(function(){
+      banner.hidden = true;
+      document.documentElement.style.removeProperty("--cookie-banner-h");
+    }, 480);
+  }
+  var choice = null;
+  try{ choice = localStorage.getItem(KEY); }catch(e){}
+  if(choice === "accepted"){ loadGoogleTag(); return; }
+  if(choice === "declined" || !banner) return;
+  banner.hidden = false;
+  place();
+  document.body.classList.add("cookie-open");
+  window.addEventListener("resize", place);
+  if(window.requestAnimationFrame){
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){ banner.classList.add("show"); });
+    });
+  } else {
+    banner.classList.add("show");
+  }
+  document.getElementById("cookieAccept").addEventListener("click", function(){
+    save("accepted"); loadGoogleTag(); hide();
+  });
+  document.getElementById("cookieDecline").addEventListener("click", function(){
+    save("declined"); hide();
+  });
 })();
 </script>
 </body>
