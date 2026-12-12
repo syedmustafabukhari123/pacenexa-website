@@ -9,4 +9,4 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
-Sitemap: https://www.pacenexa.com/sitemap.xml
+Sitemap: https://pacenexa.com/sitemap.xml
