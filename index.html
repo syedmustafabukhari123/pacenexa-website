@@ -5421,7 +5421,7 @@
               <button type="submit" aria-label="Subscribe to the PaceNexa newsletter"><svg><use href="#i-send"/></svg></button>
             </form>
             <p class="news-err" id="newsErr" hidden>Please enter a valid email address.</p>
-            <p class="news-done" id="newsDone" hidden>Thank you for subscribing! You are on the list — watch your inbox for the latest updates and offers.</p>
+            <p class="news-done" id="newsDone" hidden>Almost done — send the WhatsApp message to confirm your subscription.</p>
           </div>
         </div>
       </div>
@@ -5431,7 +5431,7 @@
     <div class="wrap foot-trust-in">
       <div class="trust-item">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.4V11c0 4.4-2.9 7.3-7 8.9C7.9 18.3 5 15.4 5 11V5.4L12 3z"/><path d="M9 11.6l2.1 2.1L15.2 9.6"/></svg>
-        <div><strong>100% Secure</strong><span>Shopping</span></div>
+        <div><strong>Secure Ordering</strong><span>via WhatsApp</span></div>
       </div>
       <div class="trust-item">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3z"/><path d="M14 10h3.5L21 13.4V15h-7"/><path d="M1.8 17.3h3.4M8.8 17.3h6.4M18.8 17.3h2.4V15"/><circle cx="7" cy="17.3" r="1.8"/><circle cx="17" cy="17.3" r="1.8"/></svg>
@@ -5459,7 +5459,7 @@
   </div>
 </footer>
 <script>
-/* footer newsletter: front-end only — validate in the browser and thank the visitor in place */
+/* footer newsletter: validate in the browser, then hand the subscription to the owner via WhatsApp */
 (function(){
   var form = document.getElementById("newsForm");
   if(!form) return;
@@ -5483,6 +5483,8 @@
     form.hidden = true;
     err.hidden = true;
     done.hidden = false;
+    var msg = "Hi PaceNexa, please add me to your newsletter list. My email: " + v;
+    window.open("https://wa.me/923074195717?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
   input.addEventListener("input", function(){
     input.classList.remove("err");
