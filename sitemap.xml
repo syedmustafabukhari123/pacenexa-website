@@ -195,7 +195,23 @@
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-DUF-06.jpg</image:loc><image:title>Purple &amp; Gold Duffle Bag — custom Duffle Bags by PaceNexa (SKU PN-DUF-06)</image:title></image:image>
   </url>
   <url>
-    <loc>https://pacenexa.com/#guides</loc>
+    <loc>https://pacenexa.com/about/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/contact/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/faq/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/guides/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
