@@ -214,12 +214,4 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://pacenexa.com/#privacy</loc>
-    <changefreq>yearly</changefreq><priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://pacenexa.com/#terms</loc>
-    <changefreq>yearly</changefreq><priority>0.3</priority>
-  </url>
 </urlset>
