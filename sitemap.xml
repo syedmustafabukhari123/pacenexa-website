@@ -2,106 +2,191 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pacenexa.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>1.0</priority>
     <image:image><image:loc>https://pacenexa.com/assets/hero.webp</image:loc><image:title>PaceNexa custom sportswear manufacturer Sialkot Pakistan</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/factory.jpg</image:loc><image:title>PaceNexa sportswear factory Sialkot Pakistan</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/basketball/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSK-01.jpg</image:loc><image:title>League Basketball Jersey — custom Basketball by PaceNexa (SKU PN-BSK-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSK-02.jpg</image:loc><image:title>Reversible Basketball Set — custom Basketball by PaceNexa (SKU PN-BSK-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSK-03.jpg</image:loc><image:title>Full Basketball Uniform Set — custom Basketball by PaceNexa (SKU PN-BSK-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSK-04.jpg</image:loc><image:title>Women's Basketball Uniform — custom Basketball by PaceNexa (SKU PN-BSK-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSK-05.jpg</image:loc><image:title>Shooting &amp; Warm-Up Shirt — custom Basketball by PaceNexa (SKU PN-BSK-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSK-06.jpg</image:loc><image:title>Basketball Shorts — Game Pro — custom Basketball by PaceNexa (SKU PN-BSK-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/baseball/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSB-01.jpg</image:loc><image:title>Home Pinstripe Baseball Uniform — custom Baseball by PaceNexa (SKU PN-BSB-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSB-02.jpg</image:loc><image:title>Royal Baseball Uniform — custom Baseball by PaceNexa (SKU PN-BSB-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSB-03.jpg</image:loc><image:title>Road Grey Baseball Uniform — custom Baseball by PaceNexa (SKU PN-BSB-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSB-04.jpg</image:loc><image:title>Red Baseball Uniform — custom Baseball by PaceNexa (SKU PN-BSB-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSB-05.jpg</image:loc><image:title>Navy Baseball Uniform — custom Baseball by PaceNexa (SKU PN-BSB-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BSB-06.jpg</image:loc><image:title>Black &amp; Gold Baseball Uniform — custom Baseball by PaceNexa (SKU PN-BSB-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/softball/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SFB-01.jpg</image:loc><image:title>Crimson Softball Uniform — custom Softball by PaceNexa (SKU PN-SFB-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SFB-02.jpg</image:loc><image:title>Teal Softball Uniform — custom Softball by PaceNexa (SKU PN-SFB-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SFB-03.jpg</image:loc><image:title>Navy Softball Uniform — custom Softball by PaceNexa (SKU PN-SFB-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SFB-04.jpg</image:loc><image:title>Purple Softball Uniform — custom Softball by PaceNexa (SKU PN-SFB-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SFB-05.jpg</image:loc><image:title>Royal Softball Uniform — custom Softball by PaceNexa (SKU PN-SFB-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SFB-06.jpg</image:loc><image:title>Black &amp; Gold Softball Uniform — custom Softball by PaceNexa (SKU PN-SFB-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/american-football/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-AFB-01.jpg</image:loc><image:title>Navy Football Uniform — custom American Football by PaceNexa (SKU PN-AFB-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-AFB-02.jpg</image:loc><image:title>Crimson Football Uniform — custom American Football by PaceNexa (SKU PN-AFB-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-AFB-03.jpg</image:loc><image:title>Black &amp; Gold Football Uniform — custom American Football by PaceNexa (SKU PN-AFB-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-AFB-04.jpg</image:loc><image:title>White &amp; Royal Football Uniform — custom American Football by PaceNexa (SKU PN-AFB-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-AFB-05.jpg</image:loc><image:title>Green &amp; Gold Football Uniform — custom American Football by PaceNexa (SKU PN-AFB-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-AFB-06.jpg</image:loc><image:title>Purple &amp; Gold Football Uniform — custom American Football by PaceNexa (SKU PN-AFB-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/hoodies/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-HOD-01.jpg</image:loc><image:title>Navy Hoodie — custom Hoodies by PaceNexa (SKU PN-HOD-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-HOD-02.jpg</image:loc><image:title>Crimson Hoodie — custom Hoodies by PaceNexa (SKU PN-HOD-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-HOD-03.jpg</image:loc><image:title>Black &amp; Gold Hoodie — custom Hoodies by PaceNexa (SKU PN-HOD-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-HOD-04.jpg</image:loc><image:title>White &amp; Royal Hoodie — custom Hoodies by PaceNexa (SKU PN-HOD-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-HOD-05.jpg</image:loc><image:title>Green &amp; Gold Hoodie — custom Hoodies by PaceNexa (SKU PN-HOD-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-HOD-06.jpg</image:loc><image:title>Purple &amp; Gold Hoodie — custom Hoodies by PaceNexa (SKU PN-HOD-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/tracksuits/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-TRK-01.jpg</image:loc><image:title>Navy Tracksuit — custom Tracksuits by PaceNexa (SKU PN-TRK-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-TRK-02.jpg</image:loc><image:title>Crimson Tracksuit — custom Tracksuits by PaceNexa (SKU PN-TRK-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-TRK-03.jpg</image:loc><image:title>Black &amp; Gold Tracksuit — custom Tracksuits by PaceNexa (SKU PN-TRK-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-TRK-04.jpg</image:loc><image:title>White &amp; Royal Tracksuit — custom Tracksuits by PaceNexa (SKU PN-TRK-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-TRK-05.jpg</image:loc><image:title>Green &amp; Gold Tracksuit — custom Tracksuits by PaceNexa (SKU PN-TRK-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-TRK-06.jpg</image:loc><image:title>Purple &amp; Gold Tracksuit — custom Tracksuits by PaceNexa (SKU PN-TRK-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/gym-wear/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GYM-01.jpg</image:loc><image:title>Navy Gym Set — custom Gym Wear by PaceNexa (SKU PN-GYM-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GYM-02.jpg</image:loc><image:title>Crimson Gym Set — custom Gym Wear by PaceNexa (SKU PN-GYM-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GYM-03.jpg</image:loc><image:title>Black &amp; Gold Gym Set — custom Gym Wear by PaceNexa (SKU PN-GYM-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GYM-04.jpg</image:loc><image:title>White &amp; Royal Gym Set — custom Gym Wear by PaceNexa (SKU PN-GYM-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GYM-05.jpg</image:loc><image:title>Green &amp; Gold Gym Set — custom Gym Wear by PaceNexa (SKU PN-GYM-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GYM-06.jpg</image:loc><image:title>Purple &amp; Gold Gym Set — custom Gym Wear by PaceNexa (SKU PN-GYM-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/rashguard/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-RSH-01.jpg</image:loc><image:title>Navy Rashguard — custom Rashguard by PaceNexa (SKU PN-RSH-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-RSH-02.jpg</image:loc><image:title>Crimson Rashguard — custom Rashguard by PaceNexa (SKU PN-RSH-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-RSH-03.jpg</image:loc><image:title>Black &amp; Gold Rashguard — custom Rashguard by PaceNexa (SKU PN-RSH-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-RSH-04.jpg</image:loc><image:title>White &amp; Royal Rashguard — custom Rashguard by PaceNexa (SKU PN-RSH-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-RSH-05.jpg</image:loc><image:title>Green &amp; Gold Rashguard — custom Rashguard by PaceNexa (SKU PN-RSH-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-RSH-06.jpg</image:loc><image:title>Purple &amp; Gold Rashguard — custom Rashguard by PaceNexa (SKU PN-RSH-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/mma-shorts/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-MMA-01.jpg</image:loc><image:title>Navy MMA Shorts — custom MMA Shorts by PaceNexa (SKU PN-MMA-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-MMA-02.jpg</image:loc><image:title>Crimson MMA Shorts — custom MMA Shorts by PaceNexa (SKU PN-MMA-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-MMA-03.jpg</image:loc><image:title>Black &amp; Gold MMA Shorts — custom MMA Shorts by PaceNexa (SKU PN-MMA-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-MMA-04.jpg</image:loc><image:title>White &amp; Royal MMA Shorts — custom MMA Shorts by PaceNexa (SKU PN-MMA-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-MMA-05.jpg</image:loc><image:title>Green &amp; Gold MMA Shorts — custom MMA Shorts by PaceNexa (SKU PN-MMA-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-MMA-06.jpg</image:loc><image:title>Purple &amp; Gold MMA Shorts — custom MMA Shorts by PaceNexa (SKU PN-MMA-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/gloves/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GLV-01.jpg</image:loc><image:title>Assembly Gloves — Leather Palm — custom Gloves by PaceNexa (SKU PN-GLV-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GLV-02.jpg</image:loc><image:title>Mechanic Gloves — custom Gloves by PaceNexa (SKU PN-GLV-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GLV-03.jpg</image:loc><image:title>Cycling Gloves — Fingerless — custom Gloves by PaceNexa (SKU PN-GLV-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GLV-04.jpg</image:loc><image:title>Welding Gloves — custom Gloves by PaceNexa (SKU PN-GLV-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GLV-05.jpg</image:loc><image:title>Rigger Gloves — custom Gloves by PaceNexa (SKU PN-GLV-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-GLV-06.jpg</image:loc><image:title>Work Gloves — Leather Palm — custom Gloves by PaceNexa (SKU PN-GLV-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/caps/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-CAP-01.jpg</image:loc><image:title>Navy Snapback Cap — custom Caps by PaceNexa (SKU PN-CAP-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-CAP-02.jpg</image:loc><image:title>Crimson Snapback Cap — custom Caps by PaceNexa (SKU PN-CAP-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-CAP-03.jpg</image:loc><image:title>Black &amp; Gold Snapback Cap — custom Caps by PaceNexa (SKU PN-CAP-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-CAP-04.jpg</image:loc><image:title>White &amp; Royal Snapback Cap — custom Caps by PaceNexa (SKU PN-CAP-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-CAP-05.jpg</image:loc><image:title>Green &amp; Gold Snapback Cap — custom Caps by PaceNexa (SKU PN-CAP-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-CAP-06.jpg</image:loc><image:title>Purple &amp; Gold Snapback Cap — custom Caps by PaceNexa (SKU PN-CAP-06)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-01.jpg</image:loc><image:title>Navy Varsity Leather Jacket — custom Leather by PaceNexa (SKU PN-LTH-01)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-02.jpg</image:loc><image:title>Crimson Varsity Leather Jacket — custom Leather by PaceNexa (SKU PN-LTH-02)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-03.jpg</image:loc><image:title>Black &amp; Gold Varsity Leather Jacket — custom Leather by PaceNexa (SKU PN-LTH-03)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-04.jpg</image:loc><image:title>White &amp; Royal Varsity Leather Jacket — custom Leather by PaceNexa (SKU PN-LTH-04)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-05.jpg</image:loc><image:title>Green &amp; Gold Varsity Leather Jacket — custom Leather by PaceNexa (SKU PN-LTH-05)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-06.jpg</image:loc><image:title>Purple &amp; Gold Varsity Leather Jacket — custom Leather by PaceNexa (SKU PN-LTH-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/leather-wear/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-01.jpg</image:loc><image:title>Navy Varsity Leather Jacket — custom Leather Wear by PaceNexa (SKU PN-LTH-01)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-02.jpg</image:loc><image:title>Crimson Varsity Leather Jacket — custom Leather Wear by PaceNexa (SKU PN-LTH-02)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-03.jpg</image:loc><image:title>Black &amp; Gold Varsity Leather Jacket — custom Leather Wear by PaceNexa (SKU PN-LTH-03)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-04.jpg</image:loc><image:title>White &amp; Royal Varsity Leather Jacket — custom Leather Wear by PaceNexa (SKU PN-LTH-04)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-05.jpg</image:loc><image:title>Green &amp; Gold Varsity Leather Jacket — custom Leather Wear by PaceNexa (SKU PN-LTH-05)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-LTH-06.jpg</image:loc><image:title>Purple &amp; Gold Varsity Leather Jacket — custom Leather Wear by PaceNexa (SKU PN-LTH-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/sweatshirts/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SWT-01.jpg</image:loc><image:title>Navy Sweatshirt — custom Sweatshirts by PaceNexa (SKU PN-SWT-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SWT-02.jpg</image:loc><image:title>Crimson Sweatshirt — custom Sweatshirts by PaceNexa (SKU PN-SWT-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SWT-03.jpg</image:loc><image:title>Black &amp; Gold Sweatshirt — custom Sweatshirts by PaceNexa (SKU PN-SWT-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SWT-04.jpg</image:loc><image:title>White &amp; Royal Sweatshirt — custom Sweatshirts by PaceNexa (SKU PN-SWT-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SWT-05.jpg</image:loc><image:title>Green &amp; Gold Sweatshirt — custom Sweatshirts by PaceNexa (SKU PN-SWT-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SWT-06.jpg</image:loc><image:title>Purple &amp; Gold Sweatshirt — custom Sweatshirts by PaceNexa (SKU PN-SWT-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/backpacks/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BPK-01.jpg</image:loc><image:title>Navy Backpack — custom Backpacks by PaceNexa (SKU PN-BPK-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BPK-02.jpg</image:loc><image:title>Crimson Backpack — custom Backpacks by PaceNexa (SKU PN-BPK-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BPK-03.jpg</image:loc><image:title>Black &amp; Gold Backpack — custom Backpacks by PaceNexa (SKU PN-BPK-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BPK-04.jpg</image:loc><image:title>White &amp; Royal Backpack — custom Backpacks by PaceNexa (SKU PN-BPK-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BPK-05.jpg</image:loc><image:title>Green &amp; Gold Backpack — custom Backpacks by PaceNexa (SKU PN-BPK-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-BPK-06.jpg</image:loc><image:title>Purple &amp; Gold Backpack — custom Backpacks by PaceNexa (SKU PN-BPK-06)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-01.jpg</image:loc><image:title>Navy Windbreaker Set — custom Windbreaker Jackets &amp; Trousers by PaceNexa (SKU PN-WND-01)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-02.jpg</image:loc><image:title>Crimson Windbreaker Set — custom Windbreaker Jackets &amp; Trousers by PaceNexa (SKU PN-WND-02)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-03.jpg</image:loc><image:title>Black &amp; Gold Windbreaker Set — custom Windbreaker Jackets &amp; Trousers by PaceNexa (SKU PN-WND-03)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-04.jpg</image:loc><image:title>White &amp; Royal Windbreaker Set — custom Windbreaker Jackets &amp; Trousers by PaceNexa (SKU PN-WND-04)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-05.jpg</image:loc><image:title>Green &amp; Gold Windbreaker Set — custom Windbreaker Jackets &amp; Trousers by PaceNexa (SKU PN-WND-05)</image:title></image:image>
-    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-06.jpg</image:loc><image:title>Purple &amp; Gold Windbreaker Set — custom Windbreaker Jackets &amp; Trousers by PaceNexa (SKU PN-WND-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/windbreaker-sets/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-01.jpg</image:loc><image:title>Navy Windbreaker Set — custom Windbreaker Sets by PaceNexa (SKU PN-WND-01)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-02.jpg</image:loc><image:title>Crimson Windbreaker Set — custom Windbreaker Sets by PaceNexa (SKU PN-WND-02)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-03.jpg</image:loc><image:title>Black &amp; Gold Windbreaker Set — custom Windbreaker Sets by PaceNexa (SKU PN-WND-03)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-04.jpg</image:loc><image:title>White &amp; Royal Windbreaker Set — custom Windbreaker Sets by PaceNexa (SKU PN-WND-04)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-05.jpg</image:loc><image:title>Green &amp; Gold Windbreaker Set — custom Windbreaker Sets by PaceNexa (SKU PN-WND-05)</image:title></image:image>
+    <image:image><image:loc>https://pacenexa.com/assets/products/PN-WND-06.jpg</image:loc><image:title>Purple &amp; Gold Windbreaker Set — custom Windbreaker Sets by PaceNexa (SKU PN-WND-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/socks/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SOC-01.jpg</image:loc><image:title>Navy Crew Socks — custom Socks by PaceNexa (SKU PN-SOC-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SOC-02.jpg</image:loc><image:title>Crimson Crew Socks — custom Socks by PaceNexa (SKU PN-SOC-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SOC-03.jpg</image:loc><image:title>Black &amp; Gold Crew Socks — custom Socks by PaceNexa (SKU PN-SOC-03)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SOC-04.jpg</image:loc><image:title>White &amp; Royal Crew Socks — custom Socks by PaceNexa (SKU PN-SOC-04)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SOC-05.jpg</image:loc><image:title>Green &amp; Gold Crew Socks — custom Socks by PaceNexa (SKU PN-SOC-05)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-SOC-06.jpg</image:loc><image:title>Purple &amp; Gold Crew Socks — custom Socks by PaceNexa (SKU PN-SOC-06)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://pacenexa.com/category/duffle-bags/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq><priority>0.9</priority>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-DUF-01.jpg</image:loc><image:title>Navy Duffle Bag — custom Duffle Bags by PaceNexa (SKU PN-DUF-01)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-DUF-02.jpg</image:loc><image:title>Crimson Duffle Bag — custom Duffle Bags by PaceNexa (SKU PN-DUF-02)</image:title></image:image>
     <image:image><image:loc>https://pacenexa.com/assets/products/PN-DUF-03.jpg</image:loc><image:title>Black &amp; Gold Duffle Bag — custom Duffle Bags by PaceNexa (SKU PN-DUF-03)</image:title></image:image>
@@ -111,17 +196,14 @@
   </url>
   <url>
     <loc>https://pacenexa.com/#guides</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
     <loc>https://pacenexa.com/#privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>yearly</changefreq><priority>0.3</priority>
   </url>
   <url>
     <loc>https://pacenexa.com/#terms</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>yearly</changefreq><priority>0.3</priority>
   </url>
 </urlset>

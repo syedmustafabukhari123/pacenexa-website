@@ -138,103 +138,103 @@
      "@type": "ListItem",
      "position": 1,
      "name": "Basketball",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/basketball/"
     },
     {
      "@type": "ListItem",
      "position": 2,
      "name": "Baseball",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/baseball/"
     },
     {
      "@type": "ListItem",
      "position": 3,
      "name": "Softball",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/softball/"
     },
     {
      "@type": "ListItem",
      "position": 4,
      "name": "American Football",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/american-football/"
     },
     {
      "@type": "ListItem",
      "position": 5,
      "name": "Hoodies",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/hoodies/"
     },
     {
      "@type": "ListItem",
      "position": 6,
      "name": "Tracksuits",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/tracksuits/"
     },
     {
      "@type": "ListItem",
      "position": 7,
      "name": "Gym Wear",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/gym-wear/"
     },
     {
      "@type": "ListItem",
      "position": 8,
      "name": "Rashguard",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/rashguard/"
     },
     {
      "@type": "ListItem",
      "position": 9,
      "name": "MMA Shorts",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/mma-shorts/"
     },
     {
      "@type": "ListItem",
      "position": 10,
      "name": "Gloves",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/gloves/"
     },
     {
      "@type": "ListItem",
      "position": 11,
      "name": "Caps",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/caps/"
     },
     {
      "@type": "ListItem",
      "position": 12,
      "name": "Leather Wear",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/leather-wear/"
     },
     {
      "@type": "ListItem",
      "position": 13,
      "name": "Sweatshirts",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/sweatshirts/"
     },
     {
      "@type": "ListItem",
      "position": 14,
      "name": "Backpacks",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/backpacks/"
     },
     {
      "@type": "ListItem",
      "position": 15,
      "name": "Windbreaker Jackets & Trousers",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/windbreaker-sets/"
     },
     {
      "@type": "ListItem",
      "position": 16,
      "name": "Socks",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/socks/"
     },
     {
      "@type": "ListItem",
      "position": 17,
      "name": "Duffle Bags",
-     "url": "https://pacenexa.com/#products"
+     "url": "https://pacenexa.com/category/duffle-bags/"
     }
    ]
   },
@@ -2648,6 +2648,40 @@
   .no-results{display:none;text-align:center;color:var(--muted);padding:34px 0 6px;font-size:1.05rem}
   .prod-count{color:var(--muted2);font-size:.88rem;margin-top:18px;text-align:center}
   .catalog-note{max-width:860px;margin:22px auto 0;text-align:center;color:var(--muted2);font-size:.88rem}
+  /* ---------- category pages (in-app view of /category/<slug>/) ---------- */
+  .catpage-sec{background:var(--bg);padding:26px 0 44px}
+  .cp-crumb{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2)}
+  .cp-crumb a:hover{color:var(--red)}
+  .cp-head h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:700;margin-top:10px}
+  .cp-head .rule{width:64px;height:4px;background:var(--red);margin:14px 0 16px}
+  .cp-head p{max-width:820px;color:var(--muted);font-size:1.05rem;margin:0}
+  .cp-facts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 4px}
+  .cp-facts span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600}
+  .cp-facts b{color:var(--red)}
+  .cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+  .cp-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+  .cp-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow);border-color:var(--card-hover-line)}
+  .cp-card .ph{aspect-ratio:1/1;background:#fff;border-bottom:1px solid #eeeef2;cursor:pointer;padding:0;text-align:left}
+  .cp-card .ph img{width:100%;height:100%;object-fit:contain;padding:12px}
+  .cp-card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cp-card .sku{color:var(--red);font-size:.78rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+  .cp-card h3{font-size:1.28rem;font-weight:600}
+  .cp-card .specs{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+  .cp-card .specs b{color:var(--text)}
+  .cp-card .acts{display:flex;gap:8px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+  .cp-card .acts .btn{flex:1;justify-content:center;border-radius:10px}
+  .cp-steps{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:26px 0 0}
+  .cp-steps h2{font-size:1.5rem;font-weight:600}
+  .cp-steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 0;padding:0;list-style:none}
+  .cp-steps li{color:var(--muted);font-size:.96rem}
+  .cp-steps li b{display:block;color:var(--text);font-family:var(--font-display);text-transform:uppercase;font-size:1.1rem;letter-spacing:.04em;margin-bottom:4px}
+  .cp-others{margin-top:26px}
+  .cp-others h2{font-size:1.5rem;font-weight:600;margin-bottom:12px}
+  .cp-others .links{display:flex;flex-wrap:wrap;gap:8px}
+  .cp-others .links a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.9rem}
+  .cp-others .links a:hover{border-color:var(--red);color:var(--red)}
+  @media(max-width:900px){.cp-grid{grid-template-columns:repeat(2,1fr)}.cp-steps ol{grid-template-columns:1fr}}
+  @media(max-width:560px){.cp-grid{grid-template-columns:1fr}}
   /* ---------- product modal — minimal card: photo on top, details below ---------- */
   .modal-overlay{position:fixed;inset:0;background:rgba(21,21,26,.55);backdrop-filter:blur(4px);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
   .modal-overlay.open{display:flex}
@@ -4698,6 +4732,33 @@
       </div>
     </div>
     <p class="catalog-note">Full specifications follow international teamwear standards (fabric weights, fits and construction used by leading global sportswear ranges). MOQ and lead times shown in each product's details are standard starting points — confirmed exactly in your quote before production.</p>
+  </div>
+</section>
+
+<!-- ======= CATEGORY PAGE (in-app view of /category/<slug>/) ======= -->
+<section class="catpage-sec" id="categoryPage" data-view="category">
+  <div class="wrap">
+    <nav class="cp-crumb" aria-label="Breadcrumb"><a href="#home">Home</a> / <a href="#categories">Categories</a> / <span id="cpCrumb" aria-current="page"></span></nav>
+    <div class="cp-head">
+      <h1 id="cpTitle"></h1>
+      <div class="rule"></div>
+      <p id="cpIntro"></p>
+      <div class="cp-facts" id="cpFacts"></div>
+    </div>
+    <div class="cp-grid" id="cpGrid"></div>
+    <div class="cp-steps">
+      <h2>How to Order</h2>
+      <ol>
+        <li><b>1 — Pick your style</b>Note the SKU of the style you like and open it for the full specification, or send the SKU straight to us on WhatsApp.</li>
+        <li><b>2 — Free mockup &amp; quote</b>Send your colours, logo and quantity. We reply with a free digital mockup and a price for your quantity — nothing is produced until you approve it.</li>
+        <li><b>3 — Approve &amp; we ship</b>Once the mockup is approved we produce your order in Sialkot and ship worldwide by DHL, FedEx or UPS.</li>
+      </ol>
+    </div>
+    <div class="cp-others">
+      <h2>More Categories</h2>
+      <div class="links" id="cpOthers"></div>
+    </div>
+    <noscript><style>.catpage-sec .cp-head,.catpage-sec .cp-grid,.catpage-sec .cp-steps,.catpage-sec .cp-others{display:none}</style><p style="margin-top:18px">Every range also has its own page on pacenexa.com: <a href="https://pacenexa.com/category/basketball/">Basketball</a> · <a href="https://pacenexa.com/category/baseball/">Baseball</a> · <a href="https://pacenexa.com/category/softball/">Softball</a> · <a href="https://pacenexa.com/category/american-football/">American Football</a> · <a href="https://pacenexa.com/category/hoodies/">Hoodies</a> · <a href="https://pacenexa.com/category/tracksuits/">Tracksuits</a> · <a href="https://pacenexa.com/category/gym-wear/">Gym Wear</a> · <a href="https://pacenexa.com/category/rashguard/">Rashguard</a> · <a href="https://pacenexa.com/category/mma-shorts/">MMA Shorts</a> · <a href="https://pacenexa.com/category/gloves/">Gloves</a> · <a href="https://pacenexa.com/category/caps/">Caps</a> · <a href="https://pacenexa.com/category/leather-wear/">Leather Wear</a> · <a href="https://pacenexa.com/category/sweatshirts/">Sweatshirts</a> · <a href="https://pacenexa.com/category/backpacks/">Backpacks</a> · <a href="https://pacenexa.com/category/windbreaker-sets/">Windbreaker Sets</a> · <a href="https://pacenexa.com/category/socks/">Socks</a> · <a href="https://pacenexa.com/category/duffle-bags/">Duffle Bags</a></p></noscript>
   </div>
 </section>
 
@@ -7087,6 +7148,93 @@ var CATEGORIES = [
      (hero, wardrobe, categories, why us, CTA) and every
      other section lives under its own top tab. Only one view is visible
      at a time; in-page links route to the view that owns their target. */
+  /* ---------- category pages ----------
+     Each of the 17 categories has its own page. On the live site these are
+     the static files served at /category/<slug>/ (sources in
+     category/<slug>/index.html, listed in sitemap.xml); inside this
+     single-page app the same pages are served by the "category" view at
+     #/category/<slug>/, with title, meta description and canonical switched
+     to the category URL while the view is open. Cards open the normal
+     product detail modal; quote buttons use the modal's WhatsApp flow. */
+  var CAT_PAGES = {
+    "basketball": {cat:"Basketball", name:"Basketball", h1:"Custom Basketball Uniforms", title:"Custom Basketball Uniforms & Jerseys \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom basketball uniforms made to order in Sialkot by PaceNexa \u2014 league jerseys, reversible sets, full uniform sets, women's uniforms, warm-up shirts & game shorts with your colours, team name, names & numbers. Free mockup, worldwide shipping.", intro:"League jerseys, reversible home/away sets, full uniform sets, a dedicated women's cut, warm-up shirts and game shorts \u2014 six basketball styles cut from breathable pro mesh and finished with full sublimation or tackle twill. Your team name, player names and numbers are built into every design, and you approve a free digital mockup before anything is stitched."},
+    "baseball": {cat:"Baseball", name:"Baseball", h1:"Custom Baseball Uniforms", title:"Custom Baseball Uniforms \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom baseball uniforms made to order in Sialkot by PaceNexa \u2014 pro-style full-button jerseys with script lettering, piping and matching pants in six colourways, with your team script, colours & numbers. Free mockup, worldwide shipping.", intro:"One pro pattern across the whole range: a full-button jersey with contrast piping, script lettering across the chest and a front number beside the placket, matched with full-length game pants with a side braid. Six colourways \u2014 home pinstripe, royal, road grey, red, navy and black & gold \u2014 each made to order with your script, colours and numbers in tackle twill or sublimation."},
+    "softball": {cat:"Softball", name:"Softball", h1:"Custom Softball Uniforms", title:"Custom Softball Uniforms \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom softball uniforms made to order in Sialkot by PaceNexa \u2014 women's two-button fastpitch jerseys with script lettering and knicker pants in six colourways, graded for women & girls. Free mockup, worldwide shipping.", intro:"Fastpitch uniforms cut on a dedicated women's pattern \u2014 never a shrunken men's cut. Each set pairs a two-button jersey with contrast piping, script lettering and a front number with knicker-length game pants with a side braid. Six colourways in women's and girls' sizes, made to order with your script, colours and numbers."},
+    "american-football": {cat:"American Football", name:"American Football", h1:"Custom American Football Uniforms", title:"Custom American Football Uniforms \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom American football uniforms made to order in Sialkot by PaceNexa \u2014 game jersey & pants sets cut to wear over pads, in six colourways with your team name, colours & numbers. Free mockup, worldwide shipping.", intro:"Game jersey and pants sets cut to wear over pads, with arched team lettering and big numbers in the classic American style. Six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 each made to order in your colours with your roster names and numbers."},
+    "hoodies": {cat:"Hoodies", name:"Hoodies", h1:"Custom Hoodies", title:"Custom Hoodies \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom pullover hoodies made to order in Sialkot by PaceNexa \u2014 six colourways with embroidered left-chest branding, your logo, team colours & private-label options. Free mockup, worldwide shipping.", intro:"Pullover hoodies in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 with clean embroidered left-chest branding. Made to order for teams, schools and brands with your logo and colours, and private-label options on request."},
+    "tracksuits": {cat:"Tracksuits", name:"Tracksuits", h1:"Custom Tracksuits", title:"Custom Tracksuits \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom full-zip tracksuits made to order in Sialkot by PaceNexa \u2014 six colourways with embroidered branding, your logo & team colours for squads, academies & brands. Free mockup, worldwide shipping.", intro:"Full-zip tracksuits in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 jacket and trousers designed as one set with embroidered left-chest branding. Made to order for squads, academies and brands in your colours with your logo."},
+    "gym-wear": {cat:"Gym Wear", name:"Gym Wear", h1:"Custom Gym Wear", title:"Custom Gym Wear \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom gym wear made to order in Sialkot by PaceNexa \u2014 training tee & shorts sets in six colourways with chest-print branding, your logo & colours for gyms, teams & brands. Free mockup, worldwide shipping.", intro:"Training tee and shorts sets in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 with bold chest-print branding. Made to order for gyms, teams and fitness brands in your colours with your logo."},
+    "rashguard": {cat:"Rashguard", name:"Rashguard", h1:"Custom Rash Guards", title:"Custom Rash Guards \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom rash guards made to order in Sialkot by PaceNexa \u2014 long-sleeve compression tops in six colourways, fully sublimated with your gym or team design. Free mockup, worldwide shipping.", intro:"Long-sleeve compression rash guards in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 fully sublimated so your design never cracks or peels. Made to order for MMA, BJJ and surf gyms with your artwork across the whole top."},
+    "mma-shorts": {cat:"MMA Shorts", name:"MMA Shorts", h1:"Custom MMA Shorts", title:"Custom MMA Shorts \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom MMA fight shorts made to order in Sialkot by PaceNexa \u2014 six colourways with side-panel branding, made for MMA, BJJ no-gi & kickboxing gyms with your design. Free mockup, worldwide shipping.", intro:"Fight shorts in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 with bold side-panel branding in the classic MMA style. Made to order for MMA, BJJ no-gi and kickboxing gyms with your colours and artwork."},
+    "gloves": {cat:"Gloves", name:"Gloves", h1:"Leather Work Gloves", title:"Leather Work Gloves \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Leather work gloves made in Sialkot by PaceNexa \u2014 six types: assembly, mechanic, cycling fingerless, welding, rigger & general work gloves with leather palms. Worldwide shipping.", intro:"Six leather glove types from Sialkot's leather trade: assembly gloves with leather palms, mechanic gloves, fingerless cycling gloves, welding gloves, rigger gloves and general work gloves. Each type is made to order for workwear brands, importers and industrial buyers."},
+    "caps": {cat:"Caps", name:"Caps", h1:"Custom Caps & Snapbacks", title:"Custom Caps & Snapbacks \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom structured snapback caps made to order in Sialkot by PaceNexa \u2014 six colourways with embroidered branding, your logo & team colours. Free mockup, worldwide shipping.", intro:"Structured snapback caps in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 with embroidered front branding. Made to order for teams, clubs and brands with your logo and colours."},
+    "leather-wear": {cat:"Leather", name:"Leather Wear", h1:"Custom Leather Varsity Jackets", title:"Custom Leather Varsity Jackets \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom varsity leather jackets made to order in Sialkot by PaceNexa \u2014 six colourways with embroidered left-chest branding, your logo, colours & private-label options. Worldwide shipping.", intro:"Varsity leather jackets in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 with embroidered left-chest branding, made in Sialkot, Pakistan's leather city. Made to order for teams, colleges and brands with your logo and colours."},
+    "sweatshirts": {cat:"Sweatshirts", name:"Sweatshirts", h1:"Custom Sweatshirts", title:"Custom Sweatshirts \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom crewneck sweatshirts made to order in Sialkot by PaceNexa \u2014 six colourways with embroidered branding, your logo & team colours for squads, schools & brands. Free mockup, worldwide shipping.", intro:"Crewneck sweatshirts in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 with clean embroidered branding. Made to order for teams, schools and brands with your logo and colours."},
+    "backpacks": {cat:"Backpacks", name:"Backpacks", h1:"Custom Team Backpacks", title:"Custom Team Backpacks \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom team backpacks made to order in Sialkot by PaceNexa \u2014 six colourways with your team name, colours & numbers for squads, schools & clubs. Free mockup, worldwide shipping.", intro:"Team backpacks in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 built for training days and travel, with your team name, colours and number. Made to order for squads, schools and clubs."},
+    "windbreaker-sets": {cat:"Windbreaker Jackets & Trousers", name:"Windbreaker Sets", h1:"Custom Windbreaker Sets", title:"Custom Windbreaker Jackets & Trousers \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom windbreaker jacket & trouser sets made to order in Sialkot by PaceNexa \u2014 six colourways with your logo & team colours for squads & academies. Free mockup, worldwide shipping.", intro:"Windbreaker jacket and trouser sets in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 the warm-up and travel layer for your squad. Made to order with your logo and team colours."},
+    "socks": {cat:"Socks", name:"Socks", h1:"Custom Athletic Crew Socks", title:"Custom Athletic Crew Socks \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom athletic crew socks made to order in Sialkot by PaceNexa \u2014 six colourways knitted with your team colours to match your kit. Free mockup, worldwide shipping.", intro:"Athletic crew socks in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 knitted to match your kit's colours. Made to order for teams and brands, in men's, women's and youth sizes."},
+    "duffle-bags": {cat:"Duffle Bags", name:"Duffle Bags", h1:"Custom Team Duffle Bags", title:"Custom Team Duffle Bags \u2014 Manufacturer in Sialkot | PaceNexa", desc:"Custom team duffle bags made to order in Sialkot by PaceNexa \u2014 six colourways with arched team lettering & numbers, shoe pocket, shoulder strap & reinforced base. Free mockup, worldwide shipping.", intro:"Team duffle bags in six colourways \u2014 navy, crimson, black & gold, white & royal, green & gold and purple & gold \u2014 one structured pattern with a large main compartment, a zippered end shoe pocket, padded handles, a detachable shoulder strap and a reinforced base, finished with arched team lettering and a big number on the side panel."}
+  };
+
+  function catPageUrl(slug){ return "https://pacenexa.com/category/" + slug + "/"; }
+  function renderCategoryPage(slug){
+    var meta = CAT_PAGES[slug]; if(!meta) return false;
+    var prods = PRODUCTS.filter(function(p){ return p.cat === meta.cat; });
+    if(!prods.length) return false;
+    document.getElementById("cpCrumb").textContent = meta.name;
+    document.getElementById("cpTitle").textContent = meta.h1;
+    document.getElementById("cpIntro").textContent = meta.intro;
+    var moqs = prods.map(function(p){ var m = /(\d+)/.exec(p.moq || ""); return m ? parseInt(m[1], 10) : null; }).filter(function(n){ return n !== null; });
+    var moqLine = moqs.length ? ("from " + Math.min.apply(null, moqs) + " pcs") : "confirmed in quote";
+    document.getElementById("cpFacts").innerHTML =
+      "<span><b>6</b> styles in this range</span>" +
+      "<span>Minimum order <b>" + moqLine + "</b> (per style, see cards)</span>" +
+      "<span><b>Free</b> digital mockup before production</span>" +
+      "<span>Worldwide shipping from <b>Sialkot, Pakistan</b></span>";
+    document.getElementById("cpGrid").innerHTML = prods.map(function(p){
+      var quote = waLink("Hello PaceNexa, please quote " + p.code + " \u2014 " + p.name + " (" + p.design + ") for my team. Quantity and country: ");
+      return '<article class="cp-card">' +
+        '<button type="button" class="ph" data-cp-open="' + p.code + '" aria-label="View details of ' + p.name + '"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" /></button>' +
+        '<div class="body"><span class="sku">SKU: ' + p.code + '</span><h3>' + p.name + '</h3>' +
+        '<p class="specs"><b>Fabric:</b> ' + p.fabric + ' \u00b7 <b>Min. order:</b> ' + p.moq + ' \u00b7 <b>Lead time:</b> ' + p.lead + '</p>' +
+        '<div class="acts"><button type="button" class="btn btn-dark" data-cp-open="' + p.code + '">View Details</button>' +
+        '<a class="btn btn-wa" href="' + quote + '" target="_blank" rel="noopener">Quote on WhatsApp</a></div></div></article>';
+    }).join("");
+    document.getElementById("cpOthers").innerHTML = Object.keys(CAT_PAGES).filter(function(x){ return x !== slug; }).map(function(x){
+      return '<a href="#/category/' + x + '/">' + CAT_PAGES[x].name + '</a>';
+    }).join("");
+    var canon = document.querySelector('link[rel="canonical"]');
+    if(canon) canon.setAttribute("href", catPageUrl(slug));
+    var old = document.getElementById("catLd"); if(old) old.remove();
+    var ld = document.createElement("script");
+    ld.type = "application/ld+json"; ld.id = "catLd";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type": "CollectionPage", "@id": catPageUrl(slug) + "#webpage", "url": catPageUrl(slug), "name": meta.title, "description": meta.desc, "isPartOf": {"@id": "https://pacenexa.com/#website"}, "inLanguage": "en"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pacenexa.com/"},
+          {"@type": "ListItem", "position": 2, "name": "Categories", "item": "https://pacenexa.com/#categories"},
+          {"@type": "ListItem", "position": 3, "name": meta.name, "item": catPageUrl(slug)}]},
+        {"@type": "ItemList", "name": "PaceNexa " + meta.name + " \u2014 6 styles", "numberOfItems": prods.length, "itemListElement": prods.map(function(p, i){
+          return {"@type": "ListItem", "position": i + 1, "item": {"@type": "Product", "name": p.name, "sku": p.code, "mpn": p.code, "category": p.cat, "image": "https://pacenexa.com/" + p.img, "brand": {"@type": "Brand", "name": "PaceNexa"}}};
+        })}
+      ]
+    });
+    document.head.appendChild(ld);
+    return true;
+  }
+  function showCategoryPage(slug){
+    if(!renderCategoryPage(slug)){ showView("notfound", null); return; }
+    showView("category", "categoryPage");
+    document.title = CAT_PAGES[slug].title;
+    if(DESC_META) DESC_META.setAttribute("content", CAT_PAGES[slug].desc);
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("cpGrid").addEventListener("click", function(e){
+    var b = e.target.closest("[data-cp-open]"); if(b) openProduct(b.dataset.cpOpen);
+  });
+
   var VIEW_OF = {home:"home", wardrobe:"home", categories:"home", quality:"home", why:"home", "guides-teaser":"home",
     products:"products", design:"design", decoration:"design",
     fabrics:"fabrics", sizes:"fabrics", shipping:"fabrics",
@@ -7096,7 +7244,7 @@ var CATEGORIES = [
     "guide-sublimation-vs-tackle-twill":"guides", "guide-how-to-order-custom-uniforms":"guides",
     "guide-fabric-gsm":"guides", "guide-jersey-sizing":"guides",
     "guide-private-label-oem":"guides", "guide-kit-care":"guides"};
-  var VIEW_FIRST = {home:"home", products:"products", design:"design", fabrics:"fabrics", about:"about", faq:"faq", contact:"contact", guides:"guides", privacy:"privacy", terms:"terms", notfound:"notfound"};
+  var VIEW_FIRST = {home:"home", products:"products", design:"design", fabrics:"fabrics", about:"about", faq:"faq", contact:"contact", guides:"guides", privacy:"privacy", terms:"terms", category:"categoryPage", notfound:"notfound"};
   var BASE_TITLE = document.title;
   var VIEW_TITLES = {
     products:"Products — 102 Custom Sportswear Styles | PaceNexa",
@@ -7134,6 +7282,11 @@ var CATEGORIES = [
     });
     document.title = view === "home" ? BASE_TITLE : (VIEW_TITLES[view] || BASE_TITLE);
     if(DESC_META) DESC_META.setAttribute("content", view === "home" ? BASE_DESC : (VIEW_DESCS[view] || BASE_DESC));
+    if(view !== "category"){
+      var canonEl = document.querySelector('link[rel="canonical"]');
+      if(canonEl) canonEl.setAttribute("href", "https://pacenexa.com/");
+      var catLdEl = document.getElementById("catLd"); if(catLdEl) catLdEl.remove();
+    }
     if(view === "guides") openGuideArticle(targetId);
     var mn = document.getElementById("mobileNav"); if(mn) mn.classList.remove("open");
     var bg = document.getElementById("burger"); if(bg){ bg.setAttribute("aria-expanded", "false"); bg.setAttribute("aria-label", "Open menu"); }
@@ -7156,6 +7309,19 @@ var CATEGORIES = [
   });
   function viewFromHash(){
     var id = (location.hash || "").slice(1);
+    /* category pages: #/category/<slug>/ renders that category's own page */
+    if(id.indexOf("/category/") === 0){
+      var cslug = id.slice(10).replace(/\/+$/, "");
+      if(CAT_PAGES[cslug]){ showCategoryPage(cslug); return; }
+      showView("notfound", null); return;
+    }
+    /* product deep links (used by the static category pages):
+       #product-PN-BSK-01 opens that product's detail view */
+    if(id.indexOf("product-") === 0){
+      var pcode = id.slice(8).toUpperCase();
+      if(byCode(pcode)){ showView("products", "products"); openProduct(pcode); return; }
+      showView("notfound", null); return;
+    }
     /* a non-empty hash that matches no section is a bad/old link:
        show the branded 404 view instead of silently landing on Home */
     if(id && !VIEW_OF[id]){ showView("notfound", null); return; }
