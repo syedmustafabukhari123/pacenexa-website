@@ -9716,7 +9716,7 @@ var CATEGORIES = [
     requestAnimationFrame(function(){ modal.classList.add("open"); });
     document.body.style.overflow = "hidden";
     modal.querySelector(".modal").scrollTop = 0;
-    document.getElementById("modalClose").focus();
+    document.getElementById("modalClose").focus({preventScroll:true});
   }
   function stepProduct(dir){
     if(!currentCode) return;
@@ -9754,12 +9754,12 @@ var CATEGORIES = [
     zoom.scale = 1; zoom.tx = 0; zoom.ty = 0; applyZoom();
     zOverlay.hidden = false;
     document.body.style.overflow = "hidden";
-    document.getElementById("zoomClose").focus();
+    document.getElementById("zoomClose").focus({preventScroll:true});
   }
   function closeZoom(){
     zOverlay.hidden = true;
     document.body.style.overflow = modal.hidden ? "" : "hidden";
-    var mi = document.getElementById("mImg"); if(mi && !modal.hidden) mi.focus();
+    var mi = document.getElementById("mImg"); if(mi && !modal.hidden) mi.focus({preventScroll:true});
   }
   document.getElementById("zoomClose").addEventListener("click", closeZoom);
   document.getElementById("zoomIn").addEventListener("click", function(){ setZoom(zoom.scale * 1.3); });
@@ -9799,7 +9799,7 @@ var CATEGORIES = [
     modal.classList.remove("open");
     modal.hidden = true;
     document.body.style.overflow = "";
-    if(lastFocus && lastFocus.focus) lastFocus.focus();
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
   }
   window.__paceCloseProduct = closeProduct;
   document.getElementById("productGrid").addEventListener("click", function(e){
@@ -9816,6 +9816,41 @@ var CATEGORIES = [
     if(!listOverlay.hidden){ closeList(); return; }
     if(!modal.hidden) closeProduct();
   });
+
+  /* ---------- standard page-open scroll behaviour ----------
+     Opening a category or page view lands instantly at the top, like a
+     normal multi-page site — never an animated bottom-to-top journey.
+     The stylesheet's scroll-behavior:smooth would otherwise animate
+     every programmatic scrollTo(0, 0), so view switches jump with
+     smooth temporarily disabled. Browser Back/Forward instead restores
+     the scroll position the visitor left that view at (remembered per
+     hash below), also instantly; scrollRestoration is manual so the
+     browser's own restore never fights these jumps. The product
+     quick-view is an overlay and never moves the page scroll. */
+  if("scrollRestoration" in history){ try{ history.scrollRestoration = "manual"; }catch(err){} }
+  var scrollMemory = {};
+  var scrollKey = location.hash || "#home";
+  window.addEventListener("scroll", function(){
+    scrollMemory[scrollKey] = window.scrollY || window.pageYOffset || 0;
+  }, {passive:true});
+  function jumpScroll(y){
+    var de = document.documentElement;
+    de.style.scrollBehavior = "auto";
+    void de.offsetHeight; /* apply the change before scrolling, or the
+                             stylesheet's smooth still animates the jump */
+    try{ window.scrollTo({top:y, left:0, behavior:"instant"}); }
+    catch(err){ window.scrollTo(0, y); }
+    requestAnimationFrame(function(){ de.style.scrollBehavior = ""; });
+  }
+  function jumpTop(){ jumpScroll(0); }
+  function jumpToEl(el){
+    var de = document.documentElement;
+    de.style.scrollBehavior = "auto";
+    void de.offsetHeight;
+    try{ el.scrollIntoView({behavior:"instant", block:"start"}); }
+    catch(err){ el.scrollIntoView(); }
+    requestAnimationFrame(function(){ de.style.scrollBehavior = ""; });
+  }
 
   /* category filter state (set via header menu, category tiles, footer links) */
   function setChip(cat){
@@ -9837,7 +9872,7 @@ var CATEGORIES = [
     var b = e.target.closest("[data-page]"); if(!b) return;
     state.page = parseInt(b.dataset.page, 10);
     renderProducts();
-    document.getElementById("products").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    jumpToEl(document.getElementById("products"));
   });
 
   /* category tiles + footer links: shipped as static HTML in the page so the
@@ -9868,7 +9903,7 @@ var CATEGORIES = [
     setChip(cat); state.tab = "all";
     document.querySelectorAll(".tabs button[data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === "all"); });
     renderProducts();
-    document.getElementById("products").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    /* showView already landed instantly at the top of the category view */
   }
   catGrid.addEventListener("click", function(e){
     var el = e.target.closest("[data-cat]"); if(el) pickCategory(el.dataset.cat);
@@ -9926,10 +9961,10 @@ var CATEGORIES = [
     f.addEventListener("submit", function(e){
       e.preventDefault();
       state.q = f.querySelector("input[name=q]").value.trim().toLowerCase();
+      if(location.hash !== "#products"){ try{ history.pushState(null, "", "#products"); }catch(err){} }
       if(window.__paceShowView) window.__paceShowView("products", "products");
       setChip("All");
       renderProducts();
-      document.getElementById("products").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
       document.getElementById("mobileNav").classList.remove("open");
     });
   });
@@ -10072,12 +10107,12 @@ var CATEGORIES = [
     document.head.appendChild(ld);
     return true;
   }
-  function showCategoryPage(slug){
-    if(!renderCategoryPage(slug)){ showView("notfound", null); return; }
-    showView("category", "categoryPage");
+  function showCategoryPage(slug, restore){
+    if(!renderCategoryPage(slug)){ showView("notfound", null, {restore:restore}); return; }
+    showView("category", "categoryPage", {restore:restore, key:"#/category/" + slug + "/"});
     document.title = CAT_PAGES[slug].title;
     if(DESC_META) DESC_META.setAttribute("content", CAT_PAGES[slug].desc);
-    window.scrollTo(0, 0);
+    /* showView landed instantly at the top (or restored the Back position) */
   }
   document.getElementById("cpGrid").addEventListener("click", function(e){
     var b = e.target.closest("[data-cp-open]"); if(b) openProduct(b.dataset.cpOpen);
@@ -10120,7 +10155,8 @@ var CATEGORIES = [
     terms:"PaceNexa terms of service: made-to-order production, customer-approved mockups before production, quotes confirmed in writing via WhatsApp or email, artwork rights and delivery terms.",
     notfound:"That page does not exist. Browse PaceNexa custom sportswear collections — 140 styles made to order in Sialkot — or contact us for a free quote and mockup."
   };
-  function showView(view, targetId){
+  function showView(view, targetId, opts){
+    opts = opts || {};
     if(!VIEW_FIRST[view]) view = "home";
     document.querySelectorAll("[data-view]").forEach(function(el){
       el.classList.toggle("view-on", el.getAttribute("data-view") === view);
@@ -10138,24 +10174,42 @@ var CATEGORIES = [
     if(view === "guides") openGuideArticle(targetId);
     var mn = document.getElementById("mobileNav"); if(mn) mn.classList.remove("open");
     var bg = document.getElementById("burger"); if(bg){ bg.setAttribute("aria-expanded", "false"); bg.setAttribute("aria-label", "Open menu"); }
-    if(targetId && targetId !== VIEW_FIRST[view]){
+    /* standard scroll: a forward open lands instantly at the top of the
+       view (or instantly on its target section); Back/Forward restores
+       the position this view was left at — never animated travelling */
+    scrollKey = opts.key || ("#" + (targetId || VIEW_FIRST[view] || view));
+    if(opts.restore && typeof scrollMemory[scrollKey] === "number"){
+      jumpScroll(scrollMemory[scrollKey]);
+    } else if(targetId && targetId !== VIEW_FIRST[view]){
       var t = document.getElementById(targetId);
-      if(t){ requestAnimationFrame(function(){ t.scrollIntoView({behavior: reduced ? "auto" : "smooth"}); }); return; }
+      if(t) jumpToEl(t); else jumpTop();
+    } else {
+      jumpTop();
     }
-    window.scrollTo(0, 0);
   }
   window.__paceShowView = showView;
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if(!a) return;
-    if(a.hasAttribute("data-cat")) return; /* footer category links: pickCategory switches the view itself */
+    /* footer/menu category links: pickCategory switches the view itself;
+       preventDefault stops the browser's own smooth anchor scroll to
+       #products travelling up the page after the instant jump */
+    if(a.hasAttribute("data-cat")){ e.preventDefault(); return; }
     var id = a.getAttribute("href").slice(1);
+    /* category-page links (#/category/<slug>/, e.g. "other categories"):
+       open in the same task so the jump to the top is instant */
+    if(id.indexOf("/category/") === 0){
+      e.preventDefault();
+      if(location.hash !== "#" + id){ try{ history.pushState(null, "", "#" + id); }catch(err){} }
+      viewFromHash(false);
+      return;
+    }
     if(!id || !VIEW_OF[id]) return;
     e.preventDefault();
+    if(location.hash !== "#" + id){ try{ history.pushState(null, "", "#" + id); }catch(err){} }
     showView(VIEW_OF[id], id);
-    try{ history.pushState(null, "", "#" + id); }catch(err){}
   });
-  function viewFromHash(){
+  function viewFromHash(restore){
     var id = (location.hash || "").slice(1);
     /* navigating (incl. browser Back) away from a product closes its
        quick view instead of leaving it floating over the new view */
@@ -10166,31 +10220,42 @@ var CATEGORIES = [
       try{ q = decodeURIComponent(id.slice(7)); }catch(err){ q = id.slice(7); }
       state.q = q.trim().toLowerCase();
       setChip("All");
-      showView("products", "products");
+      showView("products", "products", {restore:restore, key:location.hash});
       renderProducts();
       return;
     }
     /* category pages: #/category/<slug>/ renders that category's own page */
     if(id.indexOf("/category/") === 0){
       var cslug = id.slice(10).replace(/\/+$/, "");
-      if(CAT_PAGES[cslug]){ showCategoryPage(cslug); return; }
-      showView("notfound", null); return;
+      if(CAT_PAGES[cslug]){ showCategoryPage(cslug, restore); return; }
+      showView("notfound", null, {restore:restore, key:location.hash}); return;
     }
     /* product deep links (used by the static category pages):
        #product-PN-BSK-01 opens that product's detail view */
     if(id.indexOf("product-") === 0){
       var pcode = id.slice(8).toUpperCase();
-      if(byCode(pcode)){ showView("products", "products"); openProduct(pcode, true); return; }
-      showView("notfound", null); return;
+      if(byCode(pcode)){ showView("products", "products", {restore:restore, key:"#products"}); openProduct(pcode, true); return; }
+      showView("notfound", null, {restore:restore, key:location.hash}); return;
     }
     /* a non-empty hash that matches no section is a bad/old link:
        show the branded 404 view instead of silently landing on Home */
-    if(id && !VIEW_OF[id]){ showView("notfound", null); return; }
-    showView(VIEW_OF[id] || "home", id || null);
+    if(id && !VIEW_OF[id]){ showView("notfound", null, {restore:restore, key:location.hash}); return; }
+    showView(VIEW_OF[id] || "home", id || null, {restore:restore, key:location.hash || "#home"});
   }
-  window.addEventListener("popstate", viewFromHash);
-  window.addEventListener("hashchange", viewFromHash);
-  viewFromHash();
+  /* Back/Forward (popstate) restores the left-behind scroll position; a
+     plain hash change is a forward open and lands at the top. Both events
+     fire for one Back/Forward traversal, so the hashchange that follows
+     a popstate for the same hash is ignored. */
+  var popstateAt = 0, popstateHash = null;
+  window.addEventListener("popstate", function(){
+    popstateAt = Date.now(); popstateHash = location.hash;
+    viewFromHash(true);
+  });
+  window.addEventListener("hashchange", function(){
+    if(location.hash === popstateHash && Date.now() - popstateAt < 250) return;
+    viewFromHash(false);
+  });
+  viewFromHash(false);
 
   /* ---------- quote form product select ---------- */
   var sel = document.getElementById("fProduct");
@@ -10724,8 +10789,9 @@ var CATEGORIES = [
     if(!a) return;
     e.preventDefault();
     e.stopPropagation();
+    /* pickCategory pushes the #products history entry itself; pushing
+       another here made the first Back press land on the same view */
     if(window.__pacePickCategory) window.__pacePickCategory(a.getAttribute("data-hero-cat"));
-    try{ history.pushState(null, "", "#products"); }catch(err){}
   });
   slider.setAttribute("tabindex", "0");
   slider.addEventListener("keydown", function(e){
