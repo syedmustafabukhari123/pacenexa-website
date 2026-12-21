@@ -6949,9 +6949,9 @@
           <a href="#shipping">Shipping &amp; Delivery</a>
         </div>
       </div>
-      <a href="https://pacenexa.com/about/">About Us</a>
-      <a href="https://pacenexa.com/faq/">FAQs</a>
-      <a href="https://pacenexa.com/contact/">Contact</a>
+      <a href="#about" data-nav="about">About Us</a>
+      <a href="#faq" data-nav="faq">FAQs</a>
+      <a href="#contact" data-nav="contact">Contact</a>
     </nav>
     <div class="head-actions">
       <div class="head-search" id="headSearch">
@@ -6961,7 +6961,7 @@
           <button type="submit" aria-label="Search"><svg><use href="#i-search"/></svg></button>
         </form>
       </div>
-      <a class="btn-quote head" href="https://pacenexa.com/contact/">Get a Quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn-quote head" href="#contact">Get a Quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -7004,15 +7004,15 @@
         <a href="#shipping">Shipping &amp; Delivery</a>
       </div>
     </div>
-    <a href="https://pacenexa.com/about/">About Us</a>
-    <a href="https://pacenexa.com/faq/">FAQs</a>
-    <a href="https://pacenexa.com/contact/">Contact</a>
+    <a href="#about" data-nav="about">About Us</a>
+    <a href="#faq" data-nav="faq">FAQs</a>
+    <a href="#contact" data-nav="contact">Contact</a>
     <a href="#design" data-nav="design">Design Studio</a>
     <a href="#fabrics" data-nav="fabrics">Fabrics &amp; Sizes</a>
-    <a href="https://pacenexa.com/guides/">Buyer's Guides</a>
+    <a href="#guides" data-nav="guides">Buyer's Guides</a>
     <a href="#wardrobe">Wardrobe</a>
     <a href="#categories">Categories</a>
-    <a class="btn-quote" href="https://pacenexa.com/contact/">Get a Quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn-quote" href="#contact">Get a Quote<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <button type="button" class="list-btn" data-list-open aria-label="Open your shortlist"><svg><use href="#i-list"/></svg><span>Shortlist</span><span class="list-badge" data-list-badge hidden>0</span></button>
   </div>
 </header>
@@ -8176,13 +8176,13 @@
           <h3>Information</h3>
           <ul>
             <li><a href="#home">Home</a></li>
-            <li><a href="https://pacenexa.com/about/">About Us</a></li>
+            <li><a href="#about" data-nav="about">About Us</a></li>
             <li><a href="#products">Product List</a></li>
             <li><a href="#process">How to Order</a></li>
             <li><a href="#sizes">Size Ranges</a></li>
-            <li><a href="https://pacenexa.com/guides/">Buyer's Guides</a></li>
-            <li><a href="https://pacenexa.com/faq/">FAQ</a></li>
-            <li><a href="https://pacenexa.com/contact/">Contact Us</a></li>
+            <li><a href="#guides" data-nav="guides">Buyer's Guides</a></li>
+            <li><a href="#faq" data-nav="faq">FAQ</a></li>
+            <li><a href="#contact" data-nav="contact">Contact Us</a></li>
             <li><a href="#privacy">Privacy Policy</a></li>
             <li><a href="#terms">Terms of Service</a></li>
           </ul>
@@ -9617,6 +9617,7 @@ var CATEGORIES = [
   var modal = document.getElementById("productModal");
   var lastFocus = null;
   var currentCode = null;
+  var modalPushed = false; /* true when openProduct added the #product- history entry */
   var MARK = '<span class="brandmark" aria-hidden="true"><img src="assets/logo-runner.png" alt="PaceNexa" /></span>';
 
   /* ---------- colourway picker (same palette as the Design Studio) ---------- */
@@ -9650,7 +9651,7 @@ var CATEGORIES = [
   }
   document.getElementById("mList").addEventListener("click", function(){ if(currentCode) toggleList(currentCode); });
 
-  function openProduct(code){
+  function openProduct(code, fromHash){
     var p = null;
     PRODUCTS.forEach(function(x){ if(x.code === code) p = x; });
     if(!p) return;
@@ -9693,7 +9694,7 @@ var CATEGORIES = [
     renderListUI();
     var fl = document.getElementById("mFormLink");
     fl.onclick = function(){
-      closeProduct();
+      closeProduct("replace");
       var sel2 = document.getElementById("fProduct");
       for(var i=0;i<sel2.options.length;i++){ if(sel2.options[i].value.indexOf(p.code) === 0){ sel2.selectedIndex = i; break; } }
     };
@@ -9702,6 +9703,16 @@ var CATEGORIES = [
       return '<button type="button" class="rel-card" data-rel="' + r.code + '"><span class="rel-img"><img src="' + r.img + '" alt="' + r.alt + '" loading="lazy" />' + MARK + '</span><span class="rel-name">' + r.name + '</span><span class="rel-sku">SKU: ' + r.code + '</span></button>';
     }).join("");
     modal.hidden = false;
+    /* Back-button support: opening a product pushes #product-<SKU> so Back
+       closes the quick view and lands back on the list instead of leaving
+       the site. Stepping to a related product replaces the entry; a
+       deep-link arrival (fromHash) pushes nothing. */
+    if(!fromHash){
+      var ph = "#product-" + code;
+      if(location.hash === ph){ /* already there */ }
+      else if(modalPushed){ try{ history.replaceState(null, "", ph); }catch(err){} }
+      else { try{ history.pushState(null, "", ph); modalPushed = true; }catch(err){} }
+    }
     requestAnimationFrame(function(){ modal.classList.add("open"); });
     document.body.style.overflow = "hidden";
     modal.querySelector(".modal").scrollTop = 0;
@@ -9775,12 +9786,22 @@ var CATEGORIES = [
   ["pointerup","pointercancel"].forEach(function(ev){
     zStage.addEventListener(ev, function(){ zDrag = null; zStage.classList.remove("panning"); });
   });
-  function closeProduct(){
+  function closeProduct(mode){
+    if(modal.hidden) return;
+    /* default close (X / Escape / scrim): if we pushed the product entry,
+       step back through history so Back and X behave identically and the
+       visitor returns to the list they came from */
+    if(!mode && modalPushed){ modalPushed = false; history.back(); return; }
+    modalPushed = false;
+    if(mode === "replace" || (location.hash || "").indexOf("#product-") === 0){
+      try{ history.replaceState(null, "", "#products"); }catch(err){}
+    }
     modal.classList.remove("open");
     modal.hidden = true;
     document.body.style.overflow = "";
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  window.__paceCloseProduct = closeProduct;
   document.getElementById("productGrid").addEventListener("click", function(e){
     var s = e.target.closest("[data-sample]"); if(s){ var sp = byCode(s.dataset.sample); if(sp) window.open(waLink(sampleMsg(sp)), "_blank", "noopener"); return; }
     var l = e.target.closest("[data-list]"); if(l){ toggleList(l.dataset.list); return; }
@@ -9840,6 +9861,9 @@ var CATEGORIES = [
 
   function pickCategory(cat){
     window.__pacePickCategory = pickCategory;
+    /* a real history entry for the category view: without it the browser
+       Back button left the website entirely from a category tile tap */
+    if(location.hash !== "#products"){ try{ history.pushState(null, "", "#products"); }catch(err){} }
     if(window.__paceShowView) window.__paceShowView("products", "products");
     setChip(cat); state.tab = "all";
     document.querySelectorAll(".tabs button[data-tab]").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === "all"); });
@@ -10133,6 +10157,19 @@ var CATEGORIES = [
   });
   function viewFromHash(){
     var id = (location.hash || "").slice(1);
+    /* navigating (incl. browser Back) away from a product closes its
+       quick view instead of leaving it floating over the new view */
+    if(id.indexOf("product-") !== 0 && window.__paceCloseProduct) window.__paceCloseProduct("history");
+    /* search handed over from a static page header: #search-<query> */
+    if(id.indexOf("search-") === 0){
+      var q = "";
+      try{ q = decodeURIComponent(id.slice(7)); }catch(err){ q = id.slice(7); }
+      state.q = q.trim().toLowerCase();
+      setChip("All");
+      showView("products", "products");
+      renderProducts();
+      return;
+    }
     /* category pages: #/category/<slug>/ renders that category's own page */
     if(id.indexOf("/category/") === 0){
       var cslug = id.slice(10).replace(/\/+$/, "");
@@ -10143,7 +10180,7 @@ var CATEGORIES = [
        #product-PN-BSK-01 opens that product's detail view */
     if(id.indexOf("product-") === 0){
       var pcode = id.slice(8).toUpperCase();
-      if(byCode(pcode)){ showView("products", "products"); openProduct(pcode); return; }
+      if(byCode(pcode)){ showView("products", "products"); openProduct(pcode, true); return; }
       showView("notfound", null); return;
     }
     /* a non-empty hash that matches no section is a bad/old link:
@@ -11224,7 +11261,34 @@ var CATEGORIES = [
    counter is synced to the progress bar's CSS animation. */
 (function(){
   var loader = document.getElementById("pn-preloader");
+  /* Back/forward-cache restore (returning from another page with the
+     browser Back button): the page must come back exactly as a working
+     page — never behind a stuck preloader or a scroll-locked body. */
+  window.addEventListener("pageshow", function(e){
+    if(!e.persisted) return;
+    var l = document.getElementById("pn-preloader");
+    if(l && l.parentNode) l.parentNode.removeChild(l);
+    if(!document.querySelector(".modal-overlay:not([hidden])")) document.body.style.overflow = "";
+  });
   if(!loader) return;
+  /* The preloader is a homepage first-landing moment only. Arriving on an
+     internal view (#about, #contact, a category or a product), coming
+     Back from another page, or returning within the same session must
+     show the page instantly — replaying a 4s loader there made the whole
+     website look closed/blank. */
+  var hash = (location.hash || "").replace(/^#/, "");
+  var navType = "";
+  try{
+    var navEntries = performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
+    if(navEntries && navEntries[0]) navType = navEntries[0].type || "";
+  }catch(err){}
+  var seen = false;
+  try{ seen = sessionStorage.getItem("pn-preloader-seen") === "1"; }catch(err){}
+  if((hash && hash !== "home") || navType === "back_forward" || seen){
+    if(loader.parentNode) loader.parentNode.removeChild(loader);
+    return;
+  }
+  try{ sessionStorage.setItem("pn-preloader-seen", "1"); }catch(err){}
   var start = Date.now();
   var finished = false;
 
